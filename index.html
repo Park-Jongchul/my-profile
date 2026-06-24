@@ -345,6 +345,25 @@
     </div>
   </section>
 
+  <!-- 다운로드 -->
+  <section class="section fade-in" style="text-align:center; padding-bottom: 2rem;">
+    <button id="downloadBtn" style="
+      background: linear-gradient(135deg, #6C63FF, #FF6584);
+      color: #fff;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      box-shadow: 0 8px 24px rgba(108,99,255,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    ">
+      ⬇️ HTML 다운로드
+    </button>
+  </section>
+
   <footer>
     © 2026 박종철 · Made with ❤️
   </footer>
@@ -359,6 +378,24 @@
     }, { threshold: 0.15 });
 
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '박종철_소개.html';
+      a.click();
+    });
+
+    document.getElementById('downloadBtn').addEventListener('mouseover', function() {
+      this.style.transform = 'scale(1.06)';
+      this.style.boxShadow = '0 12px 32px rgba(108,99,255,0.5)';
+    });
+    document.getElementById('downloadBtn').addEventListener('mouseout', function() {
+      this.style.transform = 'scale(1)';
+      this.style.boxShadow = '0 8px 24px rgba(108,99,255,0.4)';
+    });
   </script>
 
 </body>
